@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docparser"
+version = "0.1.0"
+description = "Layout-preserving document to Markdown parser using Nemotron Parse and Gemma on vLLM"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.60",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "pypdfium2>=5.0",
+    "pillow>=10.3",
+]
+
+[project.optional-dependencies]
+dev = ["python-docx>=1.1", "python-pptx>=1.0", "reportlab>=4.0"]
+
+[project.scripts]
+docparser = "docparser.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+docparser = ["py.typed"]
